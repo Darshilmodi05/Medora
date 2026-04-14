@@ -4,7 +4,7 @@ import { UserButton, useUser, SignInButton } from "@clerk/nextjs"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { IconHeartbeat } from "@tabler/icons-react"
-import { LayoutDashboard, Home, Stethoscope, Menu, X, Star, MessageCircle, Phone, Sparkles, Search, Bell, Settings } from "lucide-react"
+import { LayoutDashboard, Home, Stethoscope, Menu, X, Star, MessageCircle, Phone, Sparkles, Search, Bell, Settings, Moon, Sun } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useTheme } from "next-themes"
@@ -264,14 +264,31 @@ export default function MenuBar() {
                         {isSignedIn && (
                             <>
                                 <div className="h-px bg-border my-2" />
-                                <button className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left">
-                                    <Search className="w-5 h-5" />
-                                    Search
+                                <div className="relative w-full mb-2">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <Search className="h-4 w-4 text-muted-foreground" />
+                                    </div>
+                                    <input
+                                        type="text"
+                                        className="block w-full pl-9 pr-3 py-3 border-none rounded-xl bg-muted/50 focus:bg-muted text-base focus:outline-none focus:ring-2 focus:ring-teal-500/20 transition-all dark:bg-slate-800"
+                                        placeholder="Search appointments & doctors..."
+                                    />
+                                </div>
+                                <button onClick={() => alert("Language selector coming soon!")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left">
+                                    <Settings className="w-5 h-5" />
+                                    Language: Auto
                                 </button>
-                                <button onClick={() => alert("Notification center coming soon!")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left">
+                                <button 
+                                    onClick={() => setTheme(theme === "dark" ? "light" : theme === "light" ? "system" : "dark")} 
+                                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left"
+                                >
+                                    {theme === "dark" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+                                    Theme: <span className="capitalize">{theme || "system"}</span>
+                                </button>
+                                <button onClick={() => { setHasUnread(false); alert("Notification center coming soon!") }} className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left">
                                     <Bell className="w-5 h-5" />
                                     Notifications
-                                    <span className="ml-auto text-xs font-semibold bg-red-100 text-red-600 px-2 py-0.5 rounded-full">1</span>
+                                    {hasUnread && <span className="ml-auto text-xs font-semibold bg-red-100 text-red-600 px-2 py-0.5 rounded-full">1 New</span>}
                                 </button>
                                 <button 
                                     onClick={() => { setIsMobileMenuOpen(false); window.location.href = '/#contact' }} 
