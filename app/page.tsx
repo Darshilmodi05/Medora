@@ -544,15 +544,15 @@ const Footer = () => {
             <ul className="space-y-3 text-slate-400">
               <li className="flex items-center gap-2">
                 <IconMail className="w-4 h-4" />
-                support@medora.ai
+                support@medora.in
               </li>
               <li className="flex items-center gap-2">
                 <IconPhone className="w-4 h-4" />
-                +1 (800) MEDORA
+                +91 1800 123 4567
               </li>
               <li className="flex items-center gap-2">
                 <IconMapPin className="w-4 h-4" />
-                San Francisco, CA
+                Mumbai, India
               </li>
             </ul>
           </div>
