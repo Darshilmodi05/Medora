@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   MEDORA - Professional Healthcare Theme
+   ======================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Medical Healthcare Color Palette */
+  --radius: 0.75rem;
+  
+  /* Primary - Teal/Medical Blue */
+  --primary: #0891b2;
+  --primary-light: #22d3ee;
+  --primary-dark: #0e7490;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary - Soft Lavender */
+  --secondary: #e0e7ff;
+  --secondary-foreground: #3730a3;
+  
+  /* Accent - Warm Coral for CTAs */
+  --accent: #f97316;
+  --accent-foreground: #ffffff;
+  
+  /* Backgrounds */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  
+  /* Cards */
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  
+  /* Muted */
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  
+  /* Borders */
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #0891b2;
+  
+  /* Destructive */
+  --destructive: #ef4444;
+  
+  /* Popover */
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  
+  /* Charts - Healthcare themed */
+  --chart-1: #0891b2;
+  --chart-2: #22d3ee;
+  --chart-3: #06b6d4;
+  --chart-4: #67e8f9;
+  --chart-5: #a5f3fc;
+  
+  /* Sidebar */
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #1e293b;
+  --sidebar-primary: #0891b2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0f2fe;
+  --sidebar-accent-foreground: #0e7490;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #0891b2;
+  
+  /* Healthcare specific */
+  --medical-teal: #0891b2;
+  --medical-teal-light: #22d3ee;
+  --medical-blue: #0ea5e9;
+  --medical-green: #10b981;
+  --medical-purple: #8b5cf6;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  
+  --primary: #22d3ee;
+  --primary-foreground: #0f172a;
+  
+  --secondary: #334155;
+  --secondary-foreground: #f1f5f9;
+  
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  
+  --accent: #fb923c;
+  --accent-foreground: #0f172a;
+  
+  --destructive: #f87171;
+  
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #22d3ee;
+  
+  --chart-1: #22d3ee;
+  --chart-2: #06b6d4;
+  --chart-3: #0891b2;
+  --chart-4: #67e8f9;
+  --chart-5: #a5f3fc;
+  
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #22d3ee;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #334155;
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #22d3ee;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ========================================
+   Custom Healthcare Animations
+   ======================================== */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(8, 145, 178, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(8, 145, 178, 0.6); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.1); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* ========================================
+   Healthcare Gradients
+   ======================================== */
+
+.gradient-medical {
+  background: linear-gradient(135deg, #0891b2 0%, #0ea5e9 50%, #22d3ee 100%);
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0891b2 100%);
+}
+
+.gradient-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%);
+}
+
+.gradient-cta {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+}
+
+/* ========================================
+   Glass Morphism Effects
+   ======================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(8, 145, 178, 0.1);
+  box-shadow: 0 8px 32px rgba(8, 145, 178, 0.1);
+}
+
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(34, 211, 238, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   Medical Icons & Decorations
+   ======================================== */
+
+.medical-cross {
+  position: relative;
+}
+
+.medical-cross::before,
+.medical-cross::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.medical-cross::before {
+  width: 60%;
+  height: 20%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.medical-cross::after {
+  width: 20%;
+  height: 60%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ========================================
+   Button Styles
+   ======================================== */
+
+.btn-primary {
+  @apply bg-[#0891b2] hover:bg-[#0e7490] text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300;
+  box-shadow: 0 4px 14px rgba(8, 145, 178, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(8, 145, 178, 0.5);
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-gray-50 text-[#0891b2] font-semibold py-3 px-6 rounded-xl border-2 border-[#0891b2] transition-all duration-300;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(8, 145, 178, 0.2);
+}
+
+.btn-cta {
+  @apply font-semibold py-4 px-8 rounded-xl text-white transition-all duration-300;
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+}
+
+.btn-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+}
+
+/* ========================================
+   Card Styles
+   ======================================== */
+
+.feature-card {
+  @apply bg-white rounded-2xl p-6 transition-all duration-300;
+  border: 1px solid rgba(8, 145, 178, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(8, 145, 178, 0.15);
+  border-color: rgba(8, 145, 178, 0.3);
+}
+
+.dark .feature-card {
+  @apply bg-slate-800;
+  border: 1px solid rgba(34, 211, 238, 0.1);
+}
+
+.dark .feature-card:hover {
+  box-shadow: 0 12px 40px rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.3);
+}
+
+/* ========================================
+   Stats & Numbers
+   ======================================== */
+
+.stat-number {
+  @apply text-5xl font-bold bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
+}
+
+/* ========================================
+   Scrollbar Styling
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0891b2, #22d3ee);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #0e7490, #0891b2);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+/* ========================================
+   Responsive Typography
+   ======================================== */
+
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #0891b2 0%, #22d3ee 50%, #0ea5e9 100%);
+}
+
+.text-gradient-warm {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+}
