@@ -5,13 +5,28 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { IconHeartbeat } from "@tabler/icons-react"
 import { LayoutDashboard, Home, Stethoscope, Menu, X, Star, MessageCircle, Phone, Sparkles, Search, Bell, Settings } from "lucide-react"
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { useTheme } from "next-themes"
 
 export default function MenuBar() {
+    const { theme, setTheme } = useTheme()
     const { isSignedIn, isLoaded } = useUser()
     const pathname = usePathname()
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+    const [activeDropdown, setActiveDropdown] = useState<"notifications" | "settings" | null>(null)
+    const [hasUnread, setHasUnread] = useState(true)
+    const dropdownRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+                setActiveDropdown(null)
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside)
+        return () => document.removeEventListener("mousedown", handleClickOutside)
+    }, [])
 
     // Base navigation items
     const baseNavItems = [
@@ -88,14 +103,95 @@ export default function MenuBar() {
                 {/* Desktop Actions */}
                 <div className="hidden md:flex items-center gap-4 shrink-0">
                     {isLoaded && isSignedIn ? (
-                        <div className="flex items-center gap-3">
-                            <button className="p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-primary transition-colors relative">
+                        <div className="flex items-center gap-3 relative" ref={dropdownRef}>
+                            <button 
+                                onClick={() => setActiveDropdown(activeDropdown === "notifications" ? null : "notifications")}
+                                className={`p-2 rounded-full transition-colors relative ${activeDropdown === "notifications" ? "bg-teal-50 text-teal-600 dark:bg-slate-800" : "hover:bg-muted text-muted-foreground hover:text-primary"}`}
+                            >
                                 <Bell className="w-5 h-5" />
-                                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+                                {hasUnread && <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>}
                             </button>
-                            <button className="p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-primary transition-colors">
+                            <button 
+                                onClick={() => setActiveDropdown(activeDropdown === "settings" ? null : "settings")}
+                                className={`p-2 rounded-full transition-colors ${activeDropdown === "settings" ? "bg-teal-50 text-teal-600 dark:bg-slate-800" : "hover:bg-muted text-muted-foreground hover:text-primary"}`}
+                            >
                                 <Settings className="w-5 h-5" />
                             </button>
+
+                            {/* Dropdowns */}
+                            <AnimatePresence>
+                                {activeDropdown === "notifications" && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                                        transition={{ duration: 0.2 }}
+                                        className="absolute top-full right-16 mt-4 w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-gray-100 dark:border-slate-800/60 p-4 z-50 cursor-default"
+                                    >
+                                        <div className="flex items-center justify-between mb-4">
+                                            <h3 className="font-bold text-lg">Notifications</h3>
+                                            {hasUnread && <span className="text-xs font-semibold bg-teal-100 text-teal-700 px-2.5 py-1 rounded-full dark:bg-teal-900/40 dark:text-teal-400">1 New</span>}
+                                        </div>
+                                        <div className="space-y-3">
+                                            {hasUnread ? (
+                                                <div className="flex gap-3 items-start p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer border border-transparent hover:border-teal-100 dark:hover:border-teal-900/30">
+                                                    <div className="w-10 h-10 rounded-full bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center shrink-0">
+                                                        <Sparkles className="w-5 h-5 text-teal-600 dark:text-teal-400" />
+                                                    </div>
+                                                    <div className="flex-1">
+                                                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">Welcome to Medora!</p>
+                                                        <p className="text-xs text-muted-foreground mt-0.5 max-w-[200px] leading-relaxed">Your AI medical assistant is ready. Book an appointment today.</p>
+                                                        <span className="text-[10px] uppercase font-bold tracking-wider text-teal-600/70 dark:text-teal-400/70 mt-2 block">Just now</span>
+                                                    </div>
+                                                    <div className="w-2.5 h-2.5 bg-teal-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(20,184,166,0.6)]"></div>
+                                                </div>
+                                            ) : (
+                                                <div className="text-center py-6 text-muted-foreground text-sm flex flex-col items-center">
+                                                    <Sparkles className="w-8 h-8 mb-2 opacity-50 text-teal-500" />
+                                                    <p>You're all caught up!</p>
+                                                </div>
+                                            )}
+                                        </div>
+                                        {hasUnread && (
+                                            <button onClick={() => setHasUnread(false)} className="w-full text-center text-sm font-medium text-teal-600 dark:text-teal-400 mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 hover:text-teal-700 transition-colors">
+                                                Mark all as read
+                                            </button>
+                                        )}
+                                    </motion.div>
+                                )}
+
+                                {activeDropdown === "settings" && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                                        transition={{ duration: 0.2 }}
+                                        className="absolute top-full right-8 mt-4 w-56 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-gray-100 dark:border-slate-800/60 p-2 z-50 cursor-default"
+                                    >
+                                        <div className="p-2 mb-1 border-b border-gray-100 dark:border-slate-800">
+                                            <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-200">App Settings</h3>
+                                        </div>
+                                        <div className="p-1 space-y-1">
+                                            <button className="w-full text-left px-3 py-2.5 text-sm font-medium rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors text-muted-foreground hover:text-foreground flex items-center justify-between group">
+                                                Language <span className="text-xs text-teal-500 opacity-0 group-hover:opacity-100 transition-opacity">Auto</span>
+                                            </button>
+                                            <button 
+                                                onClick={() => setTheme(theme === "dark" ? "light" : theme === "light" ? "system" : "dark")} 
+                                                className="w-full text-left px-3 py-2.5 text-sm font-medium rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors text-muted-foreground hover:text-foreground flex items-center justify-between group"
+                                            >
+                                                Theme <span className="text-xs text-slate-400 capitalize">{theme || "system"}</span>
+                                            </button>
+                                            <button 
+                                                onClick={() => { setActiveDropdown(null); window.location.href = '/#contact' }} 
+                                                className="w-full text-left px-3 py-2.5 text-sm font-medium rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors text-muted-foreground hover:text-foreground"
+                                            >
+                                                Support & Feedback
+                                            </button>
+                                        </div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+
                             <div className="w-px h-6 bg-border mx-1"></div>
                             <UserButton
                                 appearance={{
@@ -172,13 +268,17 @@ export default function MenuBar() {
                                     <Search className="w-5 h-5" />
                                     Search
                                 </button>
-                                <button className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left">
+                                <button onClick={() => alert("Notification center coming soon!")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left">
                                     <Bell className="w-5 h-5" />
                                     Notifications
+                                    <span className="ml-auto text-xs font-semibold bg-red-100 text-red-600 px-2 py-0.5 rounded-full">1</span>
                                 </button>
-                                <button className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left">
+                                <button 
+                                    onClick={() => { setIsMobileMenuOpen(false); window.location.href = '/#contact' }} 
+                                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-muted-foreground hover:bg-muted w-full text-left"
+                                >
                                     <Settings className="w-5 h-5" />
-                                    Settings
+                                    Support & Feedback
                                 </button>
                             </>
                         )}

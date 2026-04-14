@@ -5,6 +5,7 @@ import Provider from "./provider"
 import { LanguageProvider } from "@/context/LanguageContext"
 import MenuBar from "@/app/_components/MenuBar"
 import ScrollToTop from "@/app/_components/ScrollToTop"
+import { ThemeProvider } from "@/components/theme-provider"
 
 export const metadata: Metadata = {
   title: "Medora",
@@ -31,17 +32,24 @@ export default function RootLayout({
         }
       }}
     >
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body className={`antialiased min-h-screen bg-background`}>
-          <LanguageProvider> {/* ✅ Add language context globally */}
-            <Provider>
-              <MenuBar />
-              <main className="pt-20">
-                {children}
-              </main>
-              <ScrollToTop />
-            </Provider>
-          </LanguageProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <LanguageProvider> {/* ✅ Add language context globally */}
+              <Provider>
+                <MenuBar />
+                <main className="pt-20">
+                  {children}
+                </main>
+                <ScrollToTop />
+              </Provider>
+            </LanguageProvider>
+          </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>
